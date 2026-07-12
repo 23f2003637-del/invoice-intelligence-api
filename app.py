@@ -24,7 +24,7 @@ SYSTEM_PROMPT = """You are a precise invoice data extraction engine. Read the in
   "invoice_date": string in ISO format YYYY-MM-DD,
   "due_in_days": integer (e.g. "Net 30" -> 30, "payable within 45 days" -> 45, "due in two weeks" -> 14),
   "is_paid": boolean (true if the text indicates paid/settled/paid in full, false if awaiting/pending/unpaid/due),
-  "priority": one of "low", "normal", "high", "urgent" (infer from tone/wording if not explicit; default "normal" if unclear),
+  "priority": one of "low", "normal", "high", "urgent". Only use "low", "high", or "urgent" if the text EXPLICITLY states or clearly labels the priority/urgency level (e.g. contains the word "urgent", "high priority", "low priority", "ASAP", "ignore", "not urgent", "whenever", etc.). If the text does not explicitly indicate any priority/urgency level, you MUST return "normal". Do NOT infer priority from generic invoice tone, amount size, or wording that isn't clearly about urgency,
   "contact_email": string, all lowercase,
   "line_items": array of objects, each with exactly {"sku": string, "quantity": integer, "unit_price": integer}, in the same order they appear in the text,
   "item_count": integer (the number of line items)
